@@ -7,10 +7,18 @@ app.use(express.json());
 // 🔑 CREDENCIALES
 const MY_VERIFY_TOKEN = 'mi_token_secreto_123';
 const PHONE_NUMBER_ID = '546859871589178';
-// Token con respaldo directo
-const ACCESS_TOKEN = process.env.ACCESS_TOKEN || 'EAAZASGQkPu1YBSP2g5iG8n7og98Jd4hNcW8lg4DFQtZBPX2yuD2NKVg1QBIZCV4qrpulubqXxUDPvEUBYZAx3yt9vE84XUDw7G5S7vdtztQkn77X90ZCddbAPNwpIWKnnvblvJSPVowAjEc4ZB54l4MhaW5g57qfV8ZBdrljZCZBc57xNQaZBW37R6ZAk2a6rnsGcpgM4MIqI61QpETqZChuKnwodUyOxDZAeF5MIZBNYbgvgXy9UFsUKgmHZB7aYFzWtZCBwnnbMNnUTnxZC5jygxjTy6wZDZD';
+const ACCESS_TOKEN = process.env.ACCESS_TOKEN; 
 
 const PORT = process.env.PORT || 10000;
+
+// 📡 RADAR: DETECTA ABSOLUTAMENTE TODO LO QUE LLEGUE AL SERVIDOR
+app.use((req, res, next) => {
+  console.log(`📡 RADAR DETECTÓ MOVIMIENTO: Petición ${req.method} hacia la ruta ${req.url}`);
+  if (req.method === 'POST') {
+    console.log(`📦 CONTENIDO DEL MENSAJE:`, JSON.stringify(req.body, null, 2));
+  }
+  next();
+});
 
 // 🤖 Función para responder a WhatsApp
 async function sendWhatsAppMessage(to, textMessage) {
@@ -100,9 +108,14 @@ app.post('/webhook', (req, res) => {
       const from = message.from;
       const text = message.text ? message.text.body : '';
 
-      console.log('📩 PROCESANDO MENSAJE DE ' + from + ': "' + text + '"');
+      console.log('✅ PROCESANDO MENSAJE DE ' + from + ': "' + text + '"');
       const botResponse = handleDecisionTree(text);
-      sendWhatsAppMessage(from, botResponse);
+      
+      if(ACCESS_TOKEN) {
+         sendWhatsAppMessage(from, botResponse);
+      } else {
+         console.error('❌ ERROR GRAVE: Render no está leyendo el ACCESS_TOKEN de las Variables de Entorno.');
+      }
     }
   }
 });
