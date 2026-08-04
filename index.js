@@ -4,30 +4,34 @@ const app = express();
 
 app.use(express.json());
 
-// 🔑 CREDENCIALES
+// 🔑 MIS CREDENCIALES REALES DE META
 const MY_VERIFY_TOKEN = 'mi_token_secreto_123';
 const PHONE_NUMBER_ID = '546859871589178';
 const ACCESS_TOKEN = 'EAAZASGQkPu1YBSN2lfx8JNCbW1kv3DLOEbzuhSZCSZCZC2QJbIEU0ejMJZCZAevvbC0pDVTYpm04sEiELiEdtQ9QG7gPlF2iDy6B4i8ao4JRnIXCUeOYpGjqPzZAG1c3poZAZBf3nbfxbxtnbl8WZCEUo5GcesUrEdBe3LZCzVNmbayxz5ix193nZBcywEqRZCmuUe7Wgq6FgBAX5gkIqfuHWTPIil0CysnGCO6kxdQtZBmkZC5IYjTVhxhS66yKZAAmGEynHGis7BDNRf5RDZC4vnwLnKycZD';
 
 const PORT = process.env.PORT || 10000;
 
-// 🤖 Función para responder a WhatsApp
+// 🤖 Función para responder a WhatsApp (Corregida)
 async function sendWhatsAppMessage(to, textMessage) {
   try {
-    await axios({
-      method: 'POST',
-      url: `https://graph.facebook.com/v20.0/${PHONE_NUMBER_ID}/messages`,
+    const url = `https://graph.facebook.com/v20.0/${PHONE_NUMBER_ID}/messages`;
+    
+    const data = {
+      messaging_product: 'whatsapp',
+      recipient_type: 'individual',
+      to: to,
+      type: 'text',
+      text: { body: textMessage },
+    };
+
+    const config = {
       headers: {
-        Authorization: `Bearer ${ACCESS_TOKEN}`,
+        'Authorization': `Bearer ${ACCESS_TOKEN}`,
         'Content-Type': 'application/json',
       },
-      data: {
-        messaging_product: 'whatsapp',
-        to: to,
-        type: 'text',
-        text: { body: textMessage },
-      },
-    });
+    };
+
+    await axios.post(url, data, config);
     console.log(`📤 Mensaje enviado con éxito a ${to}`);
   } catch (error) {
     console.error('❌ ERROR AL ENVIAR MENSAJE:', error.response ? JSON.stringify(error.response.data, null, 2) : error.message);
