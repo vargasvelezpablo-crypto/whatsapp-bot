@@ -11,28 +11,28 @@ const ACCESS_TOKEN = 'EAAZASGQkPu1YBSN2lfx8JNCbW1kv3DLOEbzuhSZCSZCZC2QJbIEU0ejMJ
 
 const PORT = process.env.PORT || 10000;
 
-// 🤖 Función para responder a WhatsApp (Corregida)
+// 🤖 Función para responder a WhatsApp
 async function sendWhatsAppMessage(to, textMessage) {
   try {
-    const url = `https://graph.facebook.com/v20.0/${PHONE_NUMBER_ID}/messages`;
+    const url = 'https://graph.facebook.com/v20.0/' + PHONE_NUMBER_ID + '/messages';
     
     const data = {
       messaging_product: 'whatsapp',
       recipient_type: 'individual',
       to: to,
       type: 'text',
-      text: { body: textMessage },
+      text: { body: textMessage }
     };
 
     const config = {
       headers: {
-        'Authorization': `Bearer ${ACCESS_TOKEN}`,
-        'Content-Type': 'application/json',
-      },
+        'Authorization': 'Bearer ' + ACCESS_TOKEN,
+        'Content-Type': 'application/json'
+      }
     };
 
     await axios.post(url, data, config);
-    console.log(`📤 Mensaje enviado con éxito a ${to}`);
+    console.log('📤 Mensaje enviado con éxito a ' + to);
   } catch (error) {
     console.error('❌ ERROR AL ENVIAR MENSAJE:', error.response ? JSON.stringify(error.response.data, null, 2) : error.message);
   }
@@ -44,25 +44,25 @@ function handleDecisionTree(userMessage) {
 
   switch (input) {
     case '1':
-      return `📦 *Nuestros Servicios*\n\nOfrecemos soluciones personalizadas para tu empresa.\n\nEscribe *0* o *menu* para volver al menú principal.`;
+      return '📦 *Nuestros Servicios*\n\nOfrecemos soluciones personalizadas para tu empresa.\n\nEscribe *0* o *menu* para volver al menú principal.';
     
     case '2':
-      return `💰 *Precios y Promociones*\n\nNuestros planes van desde $50 USD en adelante.\n\nEscribe *0* o *menu* para volver al menú principal.`;
+      return '💰 *Precios y Promociones*\n\nNuestros planes van desde $50 USD en adelante.\n\nEscribe *0* o *menu* para volver al menú principal.';
     
     case '3':
-      return `📍 *Ubicación y Horarios*\n\nAtendemos de Lunes a Viernes de 8:00 AM a 6:00 PM.\n\nEscribe *0* o *menu* para volver al menú principal.`;
+      return '📍 *Ubicación y Horarios*\n\nAtendemos de Lunes a Viernes de 8:00 AM a 6:00 PM.\n\nEscribe *0* o *menu* para volver al menú principal.';
     
     case '4':
-      return `👨‍💻 *Atención al Cliente*\n\nUn asesor de nuestro equipo te contactará en breve. ¡Un momento por favor!\n\nEscribe *0* para volver al menú.`;
+      return '👨‍💻 *Atención al Cliente*\n\nUn asesor de nuestro equipo te contactará en breve. ¡Un momento por favor!\n\nEscribe *0* para volver al menú.';
 
     default:
       return (
-        `📋 *Menú Principal*\n\n` +
-        `¡Hola! 👋 Elige una opción enviando el número:\n\n` +
-        `1️⃣ Ver catálogo de servicios\n` +
-        `2️⃣ Consultar precios y promociones\n` +
-        `3️⃣ Horarios de atención y ubicación\n` +
-        `4️⃣ Hablar con un asesor humano`
+        '📋 *Menú Principal*\n\n' +
+        '¡Hola! 👋 Elige una opción enviando el número:\n\n' +
+        '1️⃣ Ver catálogo de servicios\n' +
+        '2️⃣ Consultar precios y promociones\n' +
+        '3️⃣ Horarios de atención y ubicación\n' +
+        '4️⃣ Hablar con un asesor humano'
       );
   }
 }
@@ -97,7 +97,7 @@ app.post('/webhook', (req, res) => {
       const from = message.from;
       const text = message.text ? message.text.body : '';
 
-      console.log(`📩 PROCESANDO MENSAJE DE ${from}: "${text}"`);
+      console.log('📩 PROCESANDO MENSAJE DE ' + from + ': "' + text + '"');
       const botResponse = handleDecisionTree(text);
       sendWhatsAppMessage(from, botResponse);
     }
@@ -105,5 +105,5 @@ app.post('/webhook', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 Servidor activo en el puerto ${PORT}`);
+  console.log('🚀 Servidor activo en el puerto ' + PORT);
 });
