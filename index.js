@@ -4,10 +4,11 @@ const app = express();
 
 app.use(express.json());
 
-// 🔑 MIS CREDENCIALES REALES DE META
+// 🔑 CREDENCIALES
 const MY_VERIFY_TOKEN = 'mi_token_secreto_123';
 const PHONE_NUMBER_ID = '546859871589178';
-const ACCESS_TOKEN = 'EAAZASGQkPu1YBSN2lfx8JNCbW1kv3DLOEbzuhSZCSZCZC2QJbIEU0ejMJZCZAevvbC0pDVTYpm04sEiELiEdtQ9QG7gPlF2iDy6B4i8ao4JRnIXCUeOYpGjqPzZAG1c3poZAZBf3nbfxbxtnbl8WZCEUo5GcesUrEdBe3LZCzVNmbayxz5ix193nZBcywEqRZCmuUe7Wgq6FgBAX5gkIqfuHWTPIil0CysnGCO6kxdQtZBmkZC5IYjTVhxhS66yKZAAmGEynHGis7BDNRf5RDZC4vnwLnKycZD';
+// 💡 Lee el token guardado en las Variables de Entorno de Render
+const ACCESS_TOKEN = process.env.ACCESS_TOKEN; 
 
 const PORT = process.env.PORT || 10000;
 
