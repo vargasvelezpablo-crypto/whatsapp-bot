@@ -4,10 +4,10 @@ const app = express();
 
 app.use(express.json());
 
-// 🔑 CREDENCIALES DE META
+// 🔑 CREDENCIALES DE META ACTUALIZADAS CON TU NUEVO TOKEN
 const MY_VERIFY_TOKEN = 'mi_token_secreto_123';
 const PHONE_NUMBER_ID = '1238811049316945';
-const ACCESS_TOKEN = 'EAAZASGQkPu1YBSIpLWdIsMCnXtTebaLEQ4PRwL7QX321z3WPPCmj3xtlLeaBGf5Q6LZCH214xk6SmrIYazTEba0hXdoUaxVu1PqwIqB3iI9M4Rhs6vUouNfsyp1R911gVCBLCRnTZASZBAKewROeUvTbT0H7W2EG5DbIxeUMYK700c06bgzMhThZADBbgzWl7JZAOfBuVFpjwiR0x5tj8o7oemaop0U22x3WfsZBzPGDEoRIkdZA0lzeVnvTWCcIq4a38pJKC5TlG0ZBDPtkbnAZDZD';
+const ACCESS_TOKEN = 'EAAZASGQkPu1YBSN2lfx8JNCbW1kv3DLOEbzuhSZCSZCZC2QJbIEU0ejMJZCZAevvbC0pDVTYpm04sEiELiEdtQ9QG7gPlF2iDy6B4i8ao4JRnIXCUeOYpGjqPzZAG1c3poZAZBf3nbfxbxtnbl8WZCEUo5GcesUrEdBe3LZCzVNmbayxz5ix193nZBcywEqRZCmuUe7Wgq6FgBAX5gkIqfuHWTPIil0CysnGCO6kxdQtZBmkZC5IYjTVhxhS66yKZAAmGEynHGis7BDNRf5RDZC4vnwLnKycZD';
 
 const PORT = process.env.PORT || 10000;
 
@@ -70,23 +70,23 @@ function handleDecisionTree(from, userMessage) {
   if (currentState === 'MENU_PRINCIPAL') {
     switch (cleanInput) {
       case '1':
-        return `📦 *Nuestros Servicios*\n\nOfrecemos soluciones personalizadas.\n\nEscribe *0* para regresar.`;
+        return `📦 *Nuestros Servicios*\n\nOfrecemos soluciones personalizadas para tu empresa.\n\nEscribe *0* para regresar al menú principal.`;
       case '2':
-        return `💰 *Precios y Promociones*\n\nPlanes desde $50 USD.\n\nEscribe *0* para regresar.`;
+        return `💰 *Precios y Promociones*\n\nNuestros planes van desde $50 USD en adelante.\n\nEscribe *0* para regresar al menú principal.`;
       case '3':
-        return `📍 *Ubicación y Horarios*\n\nLunes a Viernes 8:00 AM - 6:00 PM.\n\nEscribe *0* para regresar.`;
+        return `📍 *Ubicación y Horarios*\n\nAtendemos de Lunes a Viernes de 8:00 AM a 6:00 PM.\n\nEscribe *0* para regresar al menú principal.`;
       case '4':
         userState[from] = 'HUMANO';
-        return `👨‍💻 Un asesor te contactará en breve. ¡Un momento por favor!`;
+        return `👨‍💻 Un asesor de nuestro equipo te contactará en breve. ¡Un momento por favor!`;
       default:
-        return `⚠️ Opción no válida. Responde con un número del 1 al 4, o *0* para volver al menú.`;
+        return `⚠️ Opción no válida. Por favor responde con un número del 1 al 4, o *0* para volver al menú.`;
     }
   }
 
   return `Escribe *0* para desplegar el menú de opciones.`;
 }
 
-// 🟢 Verificación GET
+// 🟢 Verificación GET del Webhook
 app.get('/webhook', (req, res) => {
   const mode = req.query['hub.mode'];
   const token = req.query['hub.verify_token'];
@@ -100,11 +100,10 @@ app.get('/webhook', (req, res) => {
   }
 });
 
-// 📩 Recepción POST (Imprime TODO lo que llegue)
+// 📩 Recepción POST (Procesamiento de mensajes entrantes)
 app.post('/webhook', (req, res) => {
   console.log('🔔 PETICIÓN RECIBIDA EN WEBHOOK:', JSON.stringify(req.body, null, 2));
   
-  // Responder a Meta 200 OK de inmediato para que no cancele
   res.sendStatus(200);
 
   const body = req.body;
